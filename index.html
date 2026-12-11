@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Phishing Awareness Exercise — Phishing Awareness for Bank Staff | Altijari CBK</title>
+<style>
+  :root{
+    --bg:#E6F5EA; --surface:#ffffff; --surface2:#DDF2E3; --ink:#10241b; --muted:#5E7D6B;
+    --line:#c4e2cd; --deep:#174A33; --deep2:#007F4F; --accent:#007F4F; --accent-ink:#ffffff;
+    --mint:#a9e5c3; --bright:#00A651; --good:#007F4F; --good-bg:#e0f3e7; --bad:#b3261e; --bad-bg:#fbe7e5;
+    --warn:#8a5a05; --warn-bg:#fdf0d5; --link:#1458b4; --chip:#DDF2E3;
+    --seg-bg:rgba(0,127,79,.08); --seg-line:#007F4F;
+    --shadow:0 10px 30px rgba(23,74,51,.16);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#07150f; --surface:#0f241a; --surface2:#0b1d14; --ink:#e7f4ec; --muted:#a3c2b0;
+      --line:#234434; --deep:#174A33; --deep2:#007F4F; --accent:#00A651; --accent-ink:#04231a;
+      --mint:#a9e5c3; --good:#6fe0a5; --good-bg:#123524; --bad:#ff9a93; --bad-bg:#3d1a17;
+      --warn:#ffcf7a; --warn-bg:#3a2c10; --link:#8ab4ff; --chip:#173a29;
+      --seg-bg:rgba(0,166,81,.16); --seg-line:#00A651;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+  .hero{
+    background:linear-gradient(150deg,var(--deep),var(--deep2));
+    color:#fff;border-radius:20px;padding:28px 24px 24px;box-shadow:var(--shadow);
+    border-bottom:5px solid var(--mint);
+  }
+  .hero .brand{font-size:.95rem;font-weight:800;color:var(--mint);margin:0 0 6px}
+  .hero h1{margin:0 0 8px;font-size:2.05rem;line-height:1.12}
+  .hero .subtitle{margin:0 0 10px;font-size:1.05rem;font-weight:700;color:#e6f6ec}
+  .hero p{margin:0;color:#cfe9da;max-width:34rem}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .hero .meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);margin-top:18px}
+  h2{margin:0 0 12px;font-size:1.35rem;line-height:1.25}
+  .how{margin:0 0 20px;padding-left:1.2rem;color:var(--muted)}
+  .how li{margin:6px 0}
+  .how strong{color:var(--ink)}
+  label{display:block;font-weight:700;margin-bottom:8px}
+  input[type="text"]{
+    width:100%;min-height:56px;padding:14px 16px;font-size:1.05rem;color:var(--ink);
+    background:var(--surface2);border:2px solid var(--line);border-radius:14px;outline:none;
+  }
+  input[type="text"]:focus{border-color:var(--accent)}
+  .error{color:var(--bad);font-weight:600;margin:10px 0 0;min-height:1.2em}
+  button{font:inherit;cursor:pointer}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    min-height:58px;padding:14px 20px;border-radius:14px;border:2px solid transparent;
+    font-size:1.05rem;font-weight:800;text-align:center;
+  }
+  .btn-primary{background:var(--accent);color:var(--accent-ink);margin-top:16px}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line);margin-top:12px}
+  .btn[disabled]{opacity:.55;cursor:default}
+  .once-note{margin:16px 0 0;color:var(--muted);font-size:.95rem}
+  .behaviours{display:grid;gap:10px;margin:0 0 20px}
+  .behaviours div{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:700}
+  .behaviours span{color:var(--accent);font-weight:900;margin-right:8px}
+  .pause-check{counter-reset:pause;margin:14px 0 0;padding:0;list-style:none}
+  .pause-check li{counter-increment:pause;display:flex;gap:12px;margin:12px 0;color:var(--ink);font-weight:600}
+  .pause-check li::before{content:counter(pause);flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--deep2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+  .closing{font-weight:900;color:var(--deep);font-size:1.1rem}
+  @media (prefers-color-scheme: dark){.closing{color:var(--mint)}}
+
+  /* HUD */
+  .hud{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:4px 2px 14px}
+  .hud .step-label{font-weight:800;flex:1 1 100%}
+  .hud .marks{margin-left:auto;font-weight:800;white-space:nowrap;background:var(--chip);border-radius:999px;padding:5px 14px}
+  .bar{flex:1;height:10px;background:var(--chip);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .35s ease}
+  @media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+
+  /* Email card */
+  .mail{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+  .mail-head{padding:20px 22px 16px;border-bottom:1px solid var(--line);background:var(--surface2)}
+  .mail-subject{margin:0 0 14px;font-size:1.2rem;line-height:1.3}
+  .from{display:flex;gap:12px;align-items:flex-start}
+  .avatar{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--deep2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem}
+  .from .who{min-width:0}
+  .from .name{font-weight:800}
+  .from .addr{color:var(--muted);font-size:.92rem;word-break:break-all}
+  .from .when{margin-left:auto;color:var(--muted);font-size:.85rem;white-space:nowrap;padding-top:2px}
+  .mail-body{padding:20px 22px 22px}
+  .mail-body p{margin:0 0 14px}
+  .mail-body p:last-child{margin-bottom:0}
+  .cta-chip{display:inline-block;background:var(--deep2);color:#fff;border-radius:10px;padding:10px 18px;font-weight:700;margin:2px 0 6px}
+  .link-url{display:block;color:var(--muted);font-size:.88rem;word-break:break-all;margin-top:2px}
+  .attachment{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:14px 16px;margin-top:16px}
+  .attachment .clip{font-size:.8rem;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+  .attachment .fname{font-weight:700;word-break:break-all}
+  .attachment .fsize{color:var(--muted);font-size:.85rem}
+
+  /* Selectable segments */
+  .seg{
+    font:inherit;color:inherit;background:transparent;border:none;padding:2px 3px;margin:-2px -1px;
+    border-radius:6px;text-align:left;line-height:inherit;cursor:default;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .selecting .seg{
+    cursor:pointer;background:var(--seg-bg);
+    text-decoration:underline dotted var(--seg-line) 2px;text-underline-offset:4px;
+    padding:5px 5px;margin:-3px -2px;
+  }
+  .selecting .seg:active{transform:scale(.98)}
+  .seg.sel{
+    background:var(--deep2);color:#fff;text-decoration:none;font-weight:700;
+    box-shadow:0 2px 8px rgba(0,127,79,.35);
+  }
+  .seg.sel .link-url{color:#d8f3e3}
+  .seg.reveal-good{background:var(--good-bg);color:var(--ink);outline:2px solid var(--good);text-decoration:none;font-weight:700}
+  .seg.reveal-missed{background:var(--warn-bg);color:var(--ink);outline:2px dashed var(--warn);text-decoration:none;font-weight:700}
+  .seg.reveal-wrong{background:var(--bad-bg);color:var(--ink);outline:2px solid var(--bad);text-decoration:none}
+  .seg .link-url{pointer-events:none}
+
+  /* Questions */
+  .q{margin-top:22px}
+  .q h3{margin:0 0 14px;font-size:1.15rem}
+  .verdicts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .choice{
+    width:100%;min-height:60px;padding:14px 16px;border-radius:14px;text-align:left;
+    background:var(--surface);border:2px solid var(--line);color:var(--ink);
+    font-size:1rem;font-weight:700;display:flex;align-items:center;gap:12px;
+  }
+  .choice .ic{font-size:1.25rem;line-height:1;flex:0 0 auto}
+  .choice:active{border-color:var(--accent)}
+  .options{display:grid;gap:12px}
+  .option .letter{
+    flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--chip);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;
+  }
+  .choice.picked-correct{border-color:var(--good);background:var(--good-bg)}
+  .choice.picked-wrong{border-color:var(--bad);background:var(--bad-bg)}
+  .choice.reveal-correct{border-color:var(--good)}
+  .choice[disabled]{cursor:default;opacity:.92}
+  .select-hint{
+    margin-top:22px;background:var(--surface2);border:1px solid var(--line);border-radius:16px;
+    padding:16px 18px;font-weight:700;
+  }
+  .select-hint .sub{display:block;color:var(--muted);font-weight:600;font-size:.92rem;margin-top:4px}
+  .select-count{color:var(--accent);font-weight:900}
+
+  /* Scenario */
+  .section-tag{display:inline-block;background:var(--deep);color:var(--mint);border-radius:999px;padding:5px 14px;font-weight:800;font-size:.85rem;margin-bottom:12px}
+  .story{color:var(--ink)}
+  .story p{margin:0 0 14px}
+  .story .quote{
+    background:var(--surface2);border:1px solid var(--line);border-radius:14px;
+    padding:14px 16px;margin:0 0 14px;color:var(--ink);
+  }
+  .story .quote .q-from{font-weight:800;margin-bottom:6px}
+  .story .quote .q-addr{color:var(--muted);font-size:.9rem;font-weight:600;word-break:break-all}
+
+  /* Feedback */
+  .feedback{border-radius:16px;padding:18px 20px;margin-top:22px;border:1px solid var(--line)}
+  .feedback.good{background:var(--good-bg)}
+  .feedback.mixed{background:var(--warn-bg)}
+  .feedback.bad{background:var(--bad-bg)}
+  .feedback h3{margin:0 0 8px;font-size:1.1rem}
+  .feedback p{margin:0 0 8px}
+  .feedback p:last-child{margin-bottom:0}
+  .feedback .pts{font-weight:800}
+  .flag-legend{margin:10px 0 0;padding:0;list-style:none}
+  .flag-legend li{margin:5px 0;font-size:.95rem}
+  .flag-legend .dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+  .dot.good{background:var(--good)} .dot.missed{background:var(--warn)} .dot.wrong{background:var(--bad)}
+
+  /* Final / already completed */
+  .final-result{text-align:center;padding:8px 0 4px}
+  .final-result .big{font-size:3.4rem;font-weight:900;line-height:1;margin:10px 0 2px}
+  .final-result .pct{color:var(--muted);font-weight:700}
+  .outcome{display:inline-block;margin-top:14px;background:var(--chip);border-radius:999px;padding:8px 18px;font-weight:800;font-size:1.05rem}
+  .breakdown{display:flex;gap:10px;margin-top:18px}
+  .breakdown div{flex:1;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;font-weight:700;font-size:.92rem}
+  .breakdown b{display:block;font-size:1.25rem}
+  .submit-note{margin-top:18px;border-radius:14px;padding:14px 16px;background:var(--warn-bg);color:var(--ink);font-weight:600;display:none;text-align:center}
+  .submit-note.show{display:block}
+  .submit-note.success{background:var(--good-bg)}
+  .hidden{display:none !important}
+  @media (max-width:420px){
+    .hero h1{font-size:1.75rem}
+    .card{padding:20px 18px}
+    .mail-head,.mail-body{padding-left:18px;padding-right:18px}
+    .verdicts{grid-template-columns:1fr}
+    .from .when{display:none}
+    .breakdown{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ============ START SCREEN ============ -->
+  <section id="screen-start">
+    <div class="hero">
+      <p class="brand">INFORMATION SECURITY AWARENESS · Altijari CBK</p>
+      <h1>Phishing Awareness Exercise</h1>
+      <p class="subtitle">Phishing Awareness for Bank Staff</p>
+      <p><strong>Recognize the signs. Protect customers. Protect the Bank.</strong></p>
+      <p style="margin-top:8px">This exercise consists of seven email assessments followed by a payment-fraud scenario. Your result will be sent to the trainer automatically on completion. The exercise may be attempted once only.</p>
+      <div class="meta">
+        <span>Section 1: Email assessment</span><span>Section 2: Payment fraud scenario</span><span>Total: 18 marks</span><span>Approximately 9 minutes</span><span>One attempt only</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Core principles</h2>
+      <div class="behaviours">
+        <div><span>1</span>Slow down before an unexpected action.</div>
+        <div><span>2</span>Verify the request independently.</div>
+        <div><span>3</span>Report anything suspicious promptly.</div>
+      </div>
+      <h2>Exercise instructions</h2>
+      <ol class="how">
+        <li>Review each email carefully, including the <strong>sender's address</strong>, links and attachments. Genuine Altijari CBK email is sent from <strong>cbk.com</strong>; however, a cbk.com address alone does not prove that a message is safe, as a colleague's account may have been compromised.</li>
+        <li>Determine whether the email is a <strong>phishing attempt</strong> or <strong>legitimate</strong>. <strong>(1 mark)</strong></li>
+        <li>Then <strong>select the indicators</strong> within the email — for example, the sender address, urgent wording, a link, or a request for credentials. For a legitimate email, select the features that indicate it is genuine. <strong>(1 mark)</strong> Consider combinations of signals rather than spelling errors alone: <strong>unexpected action</strong>, <strong>urgency or pressure</strong>, <strong>identity mismatch</strong>, and <strong>high-value request</strong>.</li>
+        <li>Complete <strong>Section 2, the payment fraud scenario</strong>, comprising <strong>four decisions (4 marks)</strong>. Your result will be <strong>sent to the trainer automatically</strong> on completion. The exercise may be attempted <strong>once only</strong>; please allow sufficient time to complete it without interruption.</li>
+      </ol>
+
+      <form id="start-form" novalidate>
+        <label for="participant-name">Full name</label>
+        <input type="text" id="participant-name" name="name" autocomplete="name" placeholder="Enter your full name" maxlength="60" />
+        <p class="error" id="name-error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Begin exercise</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 1: EMAIL ASSESSMENT ============ -->
+  <section id="screen-email" class="hidden" aria-live="polite">
+    <div class="hud">
+      <span class="step-label" id="hud-step">Section 1 — Email Assessment · Question 1 of 7</span>
+      <span class="bar" aria-hidden="true"><i id="hud-bar" style="width:0%"></i></span>
+      <span class="marks" id="hud-marks">Marks: 0</span>
+    </div>
+
+    <article class="mail" id="mail-card" aria-label="Email for assessment">
+      <div class="mail-head">
+        <h2 class="mail-subject" id="mail-subject"></h2>
+        <div class="from">
+          <div class="avatar" id="mail-avatar" aria-hidden="true">?</div>
+          <div class="who">
+            <div class="name" id="mail-from-name"></div>
+            <div class="addr" id="mail-from-addr"></div>
+          </div>
+          <div class="when" id="mail-when"></div>
+        </div>
+      </div>
+      <div class="mail-body" id="mail-body"></div>
+    </article>
+
+    <div class="q" id="step-verdict">
+      <h3>Is this email legitimate or a phishing attempt?</h3>
+      <div class="verdicts">
+        <button class="choice" type="button" data-verdict="phishing">Phishing attempt</button>
+        <button class="choice" type="button" data-verdict="legit">Legitimate</button>
+      </div>
+    </div>
+
+    <div id="step-select" class="hidden">
+      <div class="select-hint">
+        <span id="select-instruction">Select the indicators present in this email</span>
+        <span class="sub" id="select-sub">Select each relevant element in the email above, then submit your answer. <span class="select-count" id="select-count">0 selected</span></span>
+      </div>
+      <button class="btn btn-primary" id="btn-done" type="button">Submit answer</button>
+    </div>
+
+    <div id="feedback-slot"></div>
+    <button class="btn btn-primary hidden" id="btn-next" type="button">Next question</button>
+  </section>
+
+  <!-- ============ SECTION 2: PAYMENT FRAUD SCENARIO ============ -->
+  <section id="screen-scenario" class="hidden" aria-live="polite">
+    <div class="hud">
+      <span class="step-label" id="scenario-hud-step">Section 2 — Payment Fraud Scenario · Decision 1 of 4</span>
+      <span class="bar" aria-hidden="true"><i id="scenario-hud-bar" style="width:60%"></i></span>
+      <span class="marks" id="scenario-hud-marks">Marks: 0</span>
+    </div>
+
+    <div class="card" style="margin-top:0">
+      <span class="section-tag">SECTION 2 · PAYMENT FRAUD SCENARIO</span>
+      <h2 id="scenario-title">Scenario — The IBAN change</h2>
+      <div class="story" id="scenario-story"></div>
+      <div class="q" id="scenario-q">
+        <h3 id="scenario-question"></h3>
+        <div class="options" id="scenario-options"></div>
+      </div>
+      <div id="scenario-feedback-slot"></div>
+      <button class="btn btn-primary hidden" id="btn-scenario-next" type="button">Continue</button>
+    </div>
+  </section>
+
+  <!-- ============ FINAL SCREEN ============ -->
+  <section id="screen-final" class="hidden">
+    <div class="hero">
+      <p class="brand">INFORMATION SECURITY AWARENESS · Altijari CBK</p>
+      <h1 id="final-title">Exercise complete</h1>
+      <p class="subtitle">Phishing Awareness for Bank Staff</p>
+      <p id="final-subtitle"></p>
+    </div>
+
+    <div class="card">
+      <div class="final-result">
+        <div class="big"><span id="final-result-num">0</span><span style="color:var(--muted);font-size:1.6rem;font-weight:700"> / 18</span></div>
+        <div class="pct" id="final-pct"></div>
+        <div><span class="outcome" id="final-outcome"></span></div>
+        <p id="final-message" style="color:var(--muted);margin:16px 0 0"></p>
+      </div>
+      <div class="breakdown" id="final-breakdown"></div>
+
+      <div class="submit-note show" id="submit-note" role="status">Sending your result…</div>
+      <button class="btn btn-primary hidden" id="btn-retry" type="button">Retry sending</button>
+      <button class="btn btn-ghost" id="btn-copy" type="button">Copy result</button>
+      <p class="once-note">This exercise may be attempted once only.</p>
+    </div>
+
+    <div class="card">
+      <h2>Your Five-Question Pause Check</h2>
+      <p style="color:var(--muted);margin:0">Before you act on an unexpected message or request, ask:</p>
+      <ol class="pause-check">
+        <li>Was I expecting this message or request?</li>
+        <li>Does the request make sense for this sender and my role?</li>
+        <li>Is it asking for money, credentials, MFA approval, or confidential data?</li>
+        <li>Is urgency or secrecy being used to pressure me?</li>
+        <li>Can I verify it through a known, independent channel?</li>
+      </ol>
+      <p style="margin:16px 0 0"><strong>If any answer concerns you: do not act. Report it.</strong></p>
+      <p style="color:var(--muted);margin:12px 0 0">Remember the four indicators — <strong>unexpected action</strong>, <strong>urgency or pressure</strong>, <strong>identity mismatch</strong>, and <strong>high-value request</strong> — and consider combinations of signals rather than spelling errors alone. Genuine Altijari CBK email originates from <strong>cbk.com</strong>, but a familiar address does not make an unusual request safe: verify it independently.</p>
+      <p style="color:var(--muted);margin:12px 0 0"><strong>Verify payment instructions through a trusted contact record. Do not verify a suspicious message through the suspicious message.</strong> Use a trusted directory, vendor record, known website, or established phone number. Do not select links or open attachments, and do not reply. Report the email to the IT-Security department (<strong>infosec@cbk.com</strong>).</p>
+      <p style="margin:12px 0 0"><strong>If you have selected a link, replied, shared information, or approved a sign-in, contact IT-Security immediately. Do not conceal the incident</strong> or attempt to manage it alone.</p>
+      <p class="closing" style="margin:18px 0 0">Spot it. Report it.</p>
+      <p style="color:var(--muted);margin:6px 0 0">Your vigilance protects the entire Bank. Pause. Inspect. Verify. Report. A moment of caution can prevent a major incident.</p>
+    </div>
+  </section>
+
+  <!-- ============ ALREADY COMPLETED SCREEN ============ -->
+  <section id="screen-done" class="hidden">
+    <div class="hero">
+      <p class="brand">INFORMATION SECURITY AWARENESS · Altijari CBK</p>
+      <h1>Exercise already completed</h1>
+      <p class="subtitle">Phishing Awareness for Bank Staff</p>
+      <p id="done-subtitle"></p>
+    </div>
+
+    <div class="card">
+      <div class="final-result">
+        <div class="big"><span id="done-result-num">0</span><span style="color:var(--muted);font-size:1.6rem;font-weight:700"> / 18</span></div>
+        <div class="pct" id="done-pct"></div>
+        <div><span class="outcome" id="done-outcome"></span></div>
+        <p id="done-when" style="color:var(--muted);margin:16px 0 0"></p>
+      </div>
+
+      <div class="submit-note show" id="done-note" role="status"></div>
+      <button class="btn btn-primary hidden" id="btn-retry-done" type="button">Retry sending</button>
+      <button class="btn btn-ghost" id="btn-copy-done" type="button">Copy result</button>
+      <p class="once-note">This exercise may be attempted once only. Please contact the trainer if you believe this is an error.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+"use strict";
+
+/* =====================================================================
+   RESULT RECORDING CONFIG
+   ---------------------------------------------------------------------
+   The trainer's Google Form for recording results.
+   The participant's name and result are submitted automatically
+   to its formResponse endpoint when the final screen appears.
+   ===================================================================== */
+var SUBMIT_CONFIG = {
+  formActionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdR_4H7UPItNXITFfVwlQlhtZv_eu7HCtCLbdhnGl90QSopUw/formResponse",
+  fields: {
+    name:    "entry.570211311",
+    score:   "entry.1199871618",
+    percent: "entry.2059917058",
+    rating:  "entry.247701101"
+  }
+};
+
+/* One attempt per device: the completion record is kept in
+   localStorage. This is a convenience lock only (a private window or
+   another browser bypasses it). */
+var STORAGE_KEY = "altijari-cbk-phishing-awareness-exercise-completion-v5";
+
+/* ============================ EXERCISE CONTENT ============================
+   7 emails (5 phishing, 2 legitimate) covering the deck's high-risk
+   scenarios. Each email is built from parts: plain strings render as
+   text; {t, f} objects render as selectable segments, where f=1 marks
+   an indicator (or, in a legitimate email, a reassuring feature) and f=0
+   is a non-indicator element. All links are presented as plain text and are not active. */
+function seg(t, f){ return { t: t, f: f ? 1 : 0 }; }
+
+var QUESTIONS = [
+  { /* 1 — MFA-code theft / password expiry (phishing) */
+    verdict: "phishing",
+    fromName: "CBK IT Support",
+    when: "09:12",
+    subject: [seg("URGENT: Password expires today", 1), " — approve your sign-in to keep access"],
+    addr: seg("<security@cbk-secure-login.com>", 1),
+    body: [
+      [seg("Dear Customer,", 1)],
+      [seg("Your Altijari CBK password", 0), " ", seg("expires today", 1), " and your account will be ", seg("suspended unless you act now", 1), ". To keep access, approve the sign-in and verify your identity within 24 hours."],
+      ["Select the link below, ", seg("enter your username and password, and share the MFA code / one-time password (OTP)", 1), seg(" sent to your phone", 0), " with our support agent."]
+    ],
+    link: seg("Approve sign-in now", 1),
+    linkUrl: "https://cbk-secure-login.com/verify",
+    signoff: [seg("Altijari CBK IT Support", 0)],
+    flags: "Identity mismatch · High-value request · Urgency or pressure · Unexpected action",
+    explain: "This is an attempt to obtain MFA codes. The sender domain is cbk-secure-login.com, not cbk.com, and genuine support staff will never request your password or MFA/OTP code. Never share a code or approve an unexpected sign-in request."
+  },
+  { /* 2 — IT maintenance notice (legitimate) */
+    verdict: "legit",
+    fromName: "IT Help Desk — Altijari CBK",
+    when: "10:03",
+    subject: ["Planned maintenance: core banking system, Saturday 01:00–03:00"],
+    addr: seg("<it.helpdesk@cbk.com>", 1),
+    body: [
+      [seg("Dear colleagues,", 0)],
+      ["Planned maintenance on the ", seg("core banking system", 0), " will take place this Saturday between 01:00 and 03:00. Branch systems may be unavailable during this window; ", seg("ATMs and card services are not affected", 0), "."],
+      [seg("No action is required from you.", 1), " If you experience issues afterwards, please contact the IT Help Desk on ", seg("extension 5500", 1), "."]
+    ],
+    signoff: ["IT Help Desk\n", seg("Altijari CBK", 0)],
+    flags: "No indicators of phishing — expected notice, genuine cbk.com domain, no action requested",
+    explain: "This email is legitimate: it originates from the genuine cbk.com domain, gives advance notice of planned maintenance, and states that no action is required. It contains no link and requests neither credentials nor payment."
+  },
+  { /* 3 — Executive impersonation (phishing) */
+    verdict: "phishing",
+    fromName: "Ahmed Al-Rashid — Head of Operations",
+    when: "08:05",
+    subject: [seg("Urgent SWIFT payment", 1), " — updated beneficiary details, ", seg("handle today", 1)],
+    addr: seg("<a.alrashid@altijari-cbk.net>", 1),
+    body: [
+      ["Dear colleague,"],
+      ["I need you to process a ", seg("SWIFT payment", 0), " ", seg("this morning", 1), " using the updated beneficiary details attached. The beneficiary changed their bank account, so please ", seg("use the new IBAN and disregard the one on file", 1), "."],
+      ["This is ", seg("time-sensitive and confidential — please do not call the beneficiary or the team to confirm", 1), ", as the change is not yet announced. Please process it and confirm once completed."]
+    ],
+    attachment: seg("SWIFT_instruction_update.pdf", 1),
+    attachmentSize: "148 KB",
+    signoff: [seg("Sent from my phone,", 0), "\nAhmed"],
+    flags: "Identity mismatch · Urgency or pressure (secrecy) · High-value request · Unexpected action",
+    explain: "This is executive impersonation. The domain altijari-cbk.net is not cbk.com, and the combination of secrecy with an instruction not to verify is a significant indicator. The deadline (“this morning”) adds pressure, and the unexpected attachment carries the new payment details. Beneficiary changes must be verified through a trusted contact record, never through the message requesting the change."
+  },
+  { /* 4 — Customer-data request (phishing) */
+    verdict: "phishing",
+    fromName: "Central Bank — Banking Supervision",
+    when: "16:40",
+    subject: [seg("Immediate action:", 1), " upload customer account data for regulatory review"],
+    addr: seg("<supervision@centralbank-kw-compliance.com>", 1),
+    body: [
+      [seg("Dear Bank Officer,", 1)],
+      ["As part of an urgent ", seg("regulatory review", 0), ", your department is required to ", seg("upload the full customer account data file, including balances and civil ID numbers", 1), ", through our secure portal ", seg("today", 1), "."],
+      ["Use the link below before close of business. ", seg("Failure to comply will be treated as a regulatory breach", 1), " and reported to ", seg("senior management", 0), "."]
+    ],
+    link: seg("Upload customer data", 1),
+    linkUrl: "https://centralbank-kw-compliance.com/upload",
+    signoff: [seg("Banking Supervision Department", 0)],
+    flags: "Identity mismatch · High-value request (customer data) · Urgency or pressure · Unexpected action",
+    explain: "Customer data must never be transferred outside Bank systems through an external link received by email, and the sender domain is not an official one. Genuine regulatory reporting follows established channels. Requests of this nature should be escalated to Compliance and IT-Security."
+  },
+  { /* 5 — Information Security notice (legitimate) */
+    verdict: "legit",
+    fromName: "Information Security — Altijari CBK",
+    when: "14:15",
+    subject: ["Scheduled phishing simulation next week — reporting suspicious email"],
+    addr: seg("<infosec@cbk.com>", 1),
+    body: [
+      [seg("Dear colleagues,", 0)],
+      ["As part of our ", seg("awareness programme", 0), ", Information Security will run a ", seg("scheduled phishing simulation during next week", 1), ". Simulated messages present no risk; however, please treat every suspicious message as a real threat."],
+      ["If you receive a suspicious email, ", seg("do not select links or open attachments", 1), ". Use the “Report Phishing” button in ", seg("Outlook", 0), ", or forward the message to ", seg("infosec@cbk.com", 1), "."]
+    ],
+    signoff: ["Information Security\n", seg("Altijari CBK", 0)],
+    flags: "No indicators of phishing — genuine cbk.com domain, expected programme, official reporting channel",
+    explain: "This email is legitimate: it originates from infosec@cbk.com on the Bank's genuine domain, requests neither credentials nor payment, and directs staff to the official reporting channel."
+  },
+  { /* 6 — Card / PIN / OTP request (phishing) */
+    verdict: "phishing",
+    fromName: "CBK Card Security",
+    when: "02:58",
+    subject: ["Card blocked: suspicious transaction — ", seg("confirm your details to unblock", 1)],
+    addr: seg("<cardsecurity@cbkbank-alerts.com>", 1),
+    body: [
+      [seg("Dear Valued Customer,", 1)],
+      ["We have blocked your ", seg("Altijari CBK card", 0), " after a ", seg("suspicious transaction attempt", 0), ". To unblock it, ", seg("verify your identity immediately", 1), " using the link below."],
+      ["You will be asked to confirm your ", seg("full card number, PIN and the OTP", 1), seg(" sent to your mobile", 0), ". If you do not verify ", seg("within 12 hours", 1), ", your card will be permanently cancelled."]
+    ],
+    link: seg("Unblock my card", 1),
+    linkUrl: "https://cbkbank-alerts.com/unblock",
+    signoff: [seg("Altijari CBK Card Security Team", 0)],
+    flags: "Identity mismatch · High-value request (card number, PIN, OTP) · Urgency or pressure · Unexpected action",
+    explain: "The domain cbkbank-alerts.com is not cbk.com, and the Bank will never request a PIN or OTP through a link. A genuine fraud alert will direct you to call the number on the back of your card or to use the official application."
+  },
+  { /* 7 — Compromised internal account (phishing from a genuine cbk.com address) */
+    verdict: "phishing",
+    fromName: "Khalid Al-Mutairi — Trade Finance",
+    when: "13:27",
+    subject: [seg("Confidential: Q4 salary adjustments", 1), " — shared document"],
+    addr: seg("<k.almutairi@cbk.com>", 0),
+    body: [
+      [seg("Hi,", 0)],
+      ["I have shared a document with you on our team's file share. Please review it ", seg("before the 3 pm meeting", 0), "."],
+      ["The file is restricted, so ", seg("you will need to sign in with your Bank username and password", 1), " to open it. ", seg("I'm in meetings all day and can't take calls, so please just open it and let me know", 1), "."]
+    ],
+    link: seg("Open shared document", 1),
+    linkUrl: "https://cbk-sharepoint-docs.com/login",
+    signoff: ["Thanks,\n", seg("Khalid", 0)],
+    flags: "Unexpected action · High-value request (credentials) · Identity mismatch (link domain) · Discourages verification",
+    explain: "The sender address is genuine, which suggests the colleague's account may have been compromised. However, the link leads to cbk-sharepoint-docs.com, not a Bank system, it requests your password, the subject uses a sensitive topic to provoke curiosity, and the sender discourages a call. A genuine cbk.com address does not make an unusual request safe: call the colleague on the number in the staff directory and report the email to IT-Security."
+  }
+];
+
+/* ============================ SECTION 2: SCENARIO ============================
+   Payment-fraud scenario: four decisions, one mark each.
+   Each response is followed by an explanation of its consequence,
+   after which the scenario continues. */
+var SCENARIO = [
+  {
+    title: "The IBAN change",
+    story: [
+      "It is 10:40 on the day of a scheduled payment run. An email is received from a vendor to whom your department makes monthly payments:",
+      { quoteFrom: "Gulf Trade Supplies — Accounts", quoteAddr: "<billing@gulftrade-supplies.com>",
+        quoteBody: "“Please note our bank details have changed. Kindly update our IBAN to the new account in the attached letter and process today's payment to the new IBAN. The old account is being closed, so payment to it will fail.”" },
+      "The payment run closes in one hour. What is the appropriate first action?"
+    ],
+    options: [
+      { t: "Reply to the email requesting confirmation of the change", ok: false,
+        consequence: "A confirmation is received within minutes. This provides no assurance: the enquiry was directed to the sender of the suspicious message, who may be the attacker. Verification must not be conducted through the suspicious message itself." },
+      { t: "Call the telephone number in the email signature to verify the change", ok: false,
+        consequence: "The call is answered by a person who confirms the change. As the number was taken from the suspicious email, the call may have reached the attacker rather than the vendor. This action would expose the Bank to payment fraud." },
+      { t: "Pause the payment and check the trusted vendor record first", ok: true,
+        consequence: "This is the correct action. The payment is paused before an unexpected, high-value instruction is executed, and verification is based on a source outside the attacker's control: the Bank's own vendor record." },
+      { t: "Process the payment to the new IBAN before the run closes", ok: false,
+        consequence: "The funds would be transferred to an account controlled by the attacker. By the time the genuine vendor reported non-payment, recovery would be unlikely. This action would expose the Bank to financial loss." }
+    ]
+  },
+  {
+    title: "Increased pressure to proceed",
+    story: [
+      "Ten minutes later, a further email is received, marked urgent:",
+      { quoteFrom: "Gulf Trade Supplies — Accounts", quoteAddr: "<billing@gulftrade-supplies.com>",
+        quoteBody: "“Following up urgently — the payment run closes in 30 minutes and our director has approved this change. If payment is made to the old IBAN it will be returned and services will be suspended. Please process now.”" },
+      "The message combines urgency, claimed authority and adverse consequences. What is the appropriate response?"
+    ],
+    options: [
+      { t: "Proceed, given the deadline and the stated director approval", ok: false,
+        consequence: "Urgency and claimed authority are commonly used to discourage verification. The stated approval originates from the same unverified source as the original request and therefore provides no assurance." },
+      { t: "Reply requesting documentary evidence of the director's approval", ok: false,
+        consequence: "A scanned approval letter is provided promptly. However, any document supplied through the suspicious message may be forged by its sender and does not constitute independent verification." },
+      { t: "Hold the payment; pressure is an indicator requiring verification, not haste", ok: true,
+        consequence: "This is the correct action. Urgency or pressure combined with a high-value request is a recognised combination of indicators. A genuine vendor can accommodate a short verification delay; a fraudulent payment may be irreversible." },
+      { t: "Delete both emails without reporting them", ok: false,
+        consequence: "Although no payment has been made, failure to report the messages leaves colleagues exposed to the same attempt and prevents IT-Security from blocking the sender. Suspicious messages must be reported promptly." }
+    ]
+  },
+  {
+    title: "Independent verification",
+    story: [
+      "The payment has been held. The change must now be verified through an appropriate channel.",
+      "The critical rule applies: do not verify a suspicious message through the suspicious message."
+    ],
+    options: [
+      { t: "Use the contact details provided in the email, as they are the most recent", ok: false,
+        consequence: "All details contained in the suspicious message, including telephone numbers, signatures and letterheads, are under the sender's control and cannot be relied upon for verification." },
+      { t: "Consult a colleague who received the same email", ok: false,
+        consequence: "A colleague's assessment of the same unverified message does not constitute verification. An independent channel, separate from the message, is required." },
+      { t: "Call the vendor using the number in the trusted vendor record", ok: true,
+        consequence: "This is independent verification, using an established contact from the Bank's own records through a channel the attacker cannot intercept or impersonate." },
+      { t: "Check whether the new IBAN appears to relate to the vendor's bank", ok: false,
+        consequence: "An IBAN does not establish the identity of the account holder. Only the vendor, contacted independently, can confirm its bank details." }
+    ]
+  },
+  {
+    title: "Confirmation and final action",
+    story: [
+      "The vendor is contacted using the number from the trusted record. Its accounts team confirms that it sent no such email, has not changed its bank details, and that the IBAN on file remains correct.",
+      "The payment run will close shortly. What is the appropriate final action?"
+    ],
+    options: [
+      { t: "Pay the new IBAN, as the emails appeared genuine", ok: false,
+        consequence: "The vendor has confirmed that it did not request this change. Payment to the new IBAN would transfer Bank funds to the attacker." },
+      { t: "Pay the original IBAN without reporting the incident", ok: false,
+        consequence: "The payment would be made correctly, but the attempted fraud would remain unreported, leaving the lookalike domain available for use against other colleagues or departments." },
+      { t: "Report the incident to IT-Security, then pay the original IBAN on file", ok: true,
+        consequence: "This is the correct action. The attempted fraud is prevented, the payment is made to the verified account, and IT-Security is able to block the domain and alert the Bank. This reflects the required approach: Pause. Inspect. Verify. Report." },
+      { t: "Reply to the sender advising that the attempt has been identified", ok: false,
+        consequence: "Staff must not engage with the sender. A reply confirms that the address is active and may prompt a change of tactics. The incident should be reported to IT-Security for handling." }
+    ]
+  }
+];
+
+var EMAIL_MAX = QUESTIONS.length * 2;   /* 14 */
+var SCENARIO_MAX = SCENARIO.length;          /* 4  */
+var MAX_MARKS = EMAIL_MAX + SCENARIO_MAX; /* 18 */
+var TOTAL_STEPS = QUESTIONS.length + SCENARIO.length; /* 11 for the progress bar */
+
+/* ============================ STATE ============================ */
+var state = {
+  name: "", question: 0, marks: 0, emailMarks: 0, scenarioMarks: 0,
+  verdictPick: null, scenarioStep: 0
+};
+var submitting = false;
+
+function $(id){ return document.getElementById(id); }
+function show(id){
+  ["screen-start","screen-email","screen-scenario","screen-final","screen-done"].forEach(function(s){
+    $(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo(0, 0);
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+
+/* ============================ ONE-ATTEMPT LOCK ============================ */
+function loadRecord(){
+  try {
+    var rec = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "null");
+    if (!rec || typeof rec.name !== "string" || typeof rec.marks !== "number") return null;
+    return rec;
+  } catch (e) { return null; }
+}
+function saveRecord(rec){
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(rec));
+  } catch (e) {}
+}
+
+/* ============================ START ============================ */
+$("start-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = $("participant-name").value.trim();
+  if (!name){
+    $("name-error").textContent = "Please enter your full name to begin the exercise.";
+    $("participant-name").focus();
+    return;
+  }
+  $("name-error").textContent = "";
+  var existing = loadRecord();
+  if (existing){ renderDone(existing); return; }
+  state.name = name;
+  state.question = 0; state.marks = 0; state.emailMarks = 0;
+  state.scenarioMarks = 0; state.scenarioStep = 0;
+  show("screen-email");
+  renderQuestion();
+});
+
+/* ============================ SECTION 1: EMAIL ASSESSMENT ============================ */
+/* Renders an array of parts (strings and selectable segments) as HTML. */
+function partsHtml(parts){
+  return parts.map(function(p){
+    if (typeof p === "string") return esc(p).replace(/\n/g, "<br>");
+    return '<button type="button" class="seg" data-flag="' + p.f + '" disabled aria-pressed="false">' +
+           esc(p.t).replace(/\n/g, "<br>") + "</button>";
+  }).join("");
+}
+
+function renderQuestion(){
+  var r = QUESTIONS[state.question];
+  state.verdictPick = null;
+
+  $("hud-step").textContent = "Section 1 — Email Assessment · Question " + (state.question + 1) + " of " + QUESTIONS.length;
+  $("hud-bar").style.width = (state.question / TOTAL_STEPS * 100) + "%";
+  $("hud-marks").textContent = "Marks: " + state.marks;
+
+  $("mail-card").classList.remove("selecting");
+  $("mail-subject").innerHTML = partsHtml(r.subject);
+  $("mail-from-name").textContent = r.fromName;
+  $("mail-from-addr").innerHTML = partsHtml([r.addr]);
+  $("mail-when").textContent = r.when;
+  $("mail-avatar").textContent = r.fromName.replace(/^[^A-Za-z]*/, "").charAt(0).toUpperCase() || "?";
+
+  var html = "";
+  r.body.forEach(function(par){ html += "<p>" + partsHtml(par) + "</p>"; });
+  if (r.link){
+    html += '<p><span class="cta-chip">' +
+      '<button type="button" class="seg" data-flag="' + r.link.f + '" disabled aria-pressed="false" style="color:#fff">' +
+      esc(r.link.t) + "</button></span>" +
+      '<span class="link-url">' + esc(r.linkUrl) + "</span></p>";
+  }
+  if (r.attachment){
+    html += '<div class="attachment"><span class="clip" aria-hidden="true">ATTACHMENT</span>' +
+            '<span>' + partsHtml([r.attachment]) + '<br>' +
+            '<span class="fsize">' + esc(r.attachmentSize) + "</span></span></div>";
+  }
+  if (r.signoff) html += "<p>" + partsHtml(r.signoff) + "</p>";
+  $("mail-body").innerHTML = html;
+
+  $("step-verdict").classList.remove("hidden");
+  $("step-select").classList.add("hidden");
+  $("feedback-slot").innerHTML = "";
+  $("btn-next").classList.add("hidden");
+  document.querySelectorAll("#step-verdict .choice").forEach(function(b){
+    b.disabled = false;
+    b.classList.remove("picked-correct","picked-wrong","reveal-correct");
+  });
+}
+
+document.querySelectorAll("#step-verdict .choice").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    if (state.verdictPick !== null) return;
+    var r = QUESTIONS[state.question];
+    state.verdictPick = btn.getAttribute("data-verdict");
+    document.querySelectorAll("#step-verdict .choice").forEach(function(b){ b.disabled = true; });
+    btn.classList.add(state.verdictPick === r.verdict ? "picked-correct" : "picked-wrong");
+    startSelecting(r);
+  });
+});
+
+/* Step 2: select the indicators (or the features indicating legitimacy). */
+function startSelecting(r){
+  $("mail-card").classList.add("selecting");
+  var phishing = r.verdict === "phishing";
+  $("select-instruction").textContent = phishing
+    ? "Select the indicators present in this email"
+    : "Select the features that indicate this email is legitimate";
+  $("select-sub").innerHTML = (phishing
+    ? "Select each relevant element in the email above — for example, the sender address, wording, link or request — then submit your answer. "
+    : "Select each relevant element in the email above — for example, the sender address, wording, or the nature of the request — then submit your answer. ") +
+    '<span class="select-count" id="select-count">0 selected</span>';
+
+  document.querySelectorAll("#mail-card .seg").forEach(function(s){
+    s.disabled = false;
+    s.onclick = function(){
+      var on = s.classList.toggle("sel");
+      s.setAttribute("aria-pressed", on ? "true" : "false");
+      var n = document.querySelectorAll("#mail-card .seg.sel").length;
+      $("select-count").textContent = n + " selected";
+    };
+  });
+
+  $("step-select").classList.remove("hidden");
+  $("step-select").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+$("btn-done").addEventListener("click", function(){
+  var r = QUESTIONS[state.question];
+  var segs = Array.prototype.slice.call(document.querySelectorAll("#mail-card .seg"));
+  var totalFlags = segs.filter(function(s){ return s.getAttribute("data-flag") === "1"; }).length;
+  var found = 0, wrong = 0;
+
+  segs.forEach(function(s){
+    var isFlag = s.getAttribute("data-flag") === "1";
+    var picked = s.classList.contains("sel");
+    s.disabled = true;
+    s.onclick = null;
+    s.classList.remove("sel");
+    if (isFlag && picked){ found++; s.classList.add("reveal-good"); }
+    else if (isFlag && !picked){ s.classList.add("reveal-missed"); }
+    else if (!isFlag && picked){ wrong++; s.classList.add("reveal-wrong"); }
+  });
+  $("mail-card").classList.remove("selecting");
+  $("step-select").classList.add("hidden");
+
+  /* The mark is awarded where at least two indicators are correctly
+     identified (or all, where fewer are present) with no more than
+     one incorrect selection. */
+  var need = Math.min(2, totalFlags);
+  var selectionCorrect = found >= need && wrong <= 1;
+  var verdictRight = state.verdictPick === r.verdict;
+  var pts = (verdictRight ? 1 : 0) + (selectionCorrect ? 1 : 0);
+  state.marks += pts;
+  state.emailMarks += pts;
+
+  $("hud-marks").textContent = "Marks: " + state.marks;
+  $("hud-bar").style.width = ((state.question + 1) / TOTAL_STEPS * 100) + "%";
+
+  var verdictLabel = r.verdict === "phishing" ? "a phishing attempt" : "legitimate";
+  var headline, cls;
+  if (pts === 2){ headline = "Assessment feedback — correct"; cls = "good"; }
+  else if (pts === 1){ headline = "Assessment feedback — partially correct"; cls = "mixed"; }
+  else { headline = "Assessment feedback — incorrect"; cls = "bad"; }
+
+  var selectionLine = r.verdict === "phishing"
+    ? "You correctly identified <strong>" + found + " of " + totalFlags + " indicators</strong>" +
+      (wrong ? ", with " + wrong + " incorrect selection" + (wrong === 1 ? "" : "s") : "") + "."
+    : "You correctly identified <strong>" + found + " of " + totalFlags + " features indicating legitimacy</strong>" +
+      (wrong ? ", with " + wrong + " incorrect selection" + (wrong === 1 ? "" : "s") : "") + ".";
+
+  var lines = "";
+  lines += "<p>" + (verdictRight
+    ? "Your assessment is correct: this email is <strong>" + verdictLabel + "</strong>. "
+    : "Your assessment is incorrect: you classified this email as <strong>" +
+      (state.verdictPick === "phishing" ? "a phishing attempt" : "legitimate") +
+      "</strong>; it is <strong>" + verdictLabel + "</strong>. ") + selectionLine + "</p>";
+  lines += "<p><strong>Indicators:</strong> " + esc(r.flags) + "</p>";
+  lines += "<p>" + esc(r.explain) + "</p>";
+  lines += '<ul class="flag-legend">' +
+    '<li><span class="dot good"></span>Correctly identified</li>' +
+    '<li><span class="dot missed"></span>Not identified — highlighted above for review</li>' +
+    (wrong ? '<li><span class="dot wrong"></span>Incorrectly selected</li>' : "") + "</ul>";
+  lines += "<p style=\"margin-top:10px\"><strong>Pause. Inspect. Verify. Report.</strong>" +
+    (r.verdict === "phishing" ? " Do not select links or open attachments, and do not reply. Report the email to IT-Security." : "") + "</p>";
+  lines += '<p class="pts">Marks awarded: ' + pts + " of 2 · Current total: " + state.marks + " / " + MAX_MARKS + "</p>";
+
+  $("feedback-slot").innerHTML =
+    '<div class="feedback ' + cls + '"><h3>' + headline + "</h3>" + lines + "</div>";
+
+  var next = $("btn-next");
+  next.textContent = (state.question === QUESTIONS.length - 1)
+    ? "Proceed to Section 2 — Payment Fraud Scenario" : "Next question";
+  next.classList.remove("hidden");
+  $("feedback-slot").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+$("btn-next").addEventListener("click", function(){
+  if (state.question < QUESTIONS.length - 1){
+    state.question += 1;
+    renderQuestion();
+    window.scrollTo(0, 0);
+  } else {
+    state.scenarioStep = 0;
+    show("screen-scenario");
+    renderScenario();
+  }
+});
+
+/* ============================ SECTION 2: SCENARIO ============================ */
+function renderScenario(){
+  var step = SCENARIO[state.scenarioStep];
+  $("scenario-hud-step").textContent = "Section 2 — Payment Fraud Scenario · Decision " + (state.scenarioStep + 1) + " of " + SCENARIO.length;
+  $("scenario-hud-bar").style.width = ((QUESTIONS.length + state.scenarioStep) / TOTAL_STEPS * 100) + "%";
+  $("scenario-hud-marks").textContent = "Marks: " + state.marks;
+  $("scenario-title").textContent = "Scenario — " + step.title;
+
+  $("scenario-story").innerHTML = step.story.map(function(p){
+    if (typeof p === "string") return "<p>" + esc(p) + "</p>";
+    return '<div class="quote"><div class="q-from">' + esc(p.quoteFrom) +
+           ' <span class="q-addr">' + esc(p.quoteAddr) + "</span></div>" +
+           esc(p.quoteBody) + "</div>";
+  }).join("");
+
+  $("scenario-question").textContent = "Select the appropriate action.";
+  var box = $("scenario-options");
+  box.innerHTML = "";
+  var letters = ["A","B","C","D"];
+  step.options.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "choice option";
+    b.innerHTML = '<span class="letter" aria-hidden="true">' + letters[i] + "</span><span>" + esc(opt.t) + "</span>";
+    b.addEventListener("click", function(){ answerScenario(i); });
+    box.appendChild(b);
+  });
+  $("scenario-q").classList.remove("hidden");
+  $("scenario-feedback-slot").innerHTML = "";
+  $("btn-scenario-next").classList.add("hidden");
+}
+
+function answerScenario(pick){
+  var step = SCENARIO[state.scenarioStep];
+  var opt = step.options[pick];
+  if (opt.ok){ state.marks += 1; state.scenarioMarks += 1; }
+
+  document.querySelectorAll("#scenario-options .choice").forEach(function(b, i){
+    b.disabled = true;
+    if (step.options[i].ok) b.classList.add(i === pick ? "picked-correct" : "reveal-correct");
+    else if (i === pick) b.classList.add("picked-wrong");
+  });
+
+  $("scenario-hud-marks").textContent = "Marks: " + state.marks;
+  $("scenario-hud-bar").style.width = ((QUESTIONS.length + state.scenarioStep + 1) / TOTAL_STEPS * 100) + "%";
+
+  var last = state.scenarioStep === SCENARIO.length - 1;
+  var html = '<div class="feedback ' + (opt.ok ? "good" : "bad") + '">' +
+    "<h3>" + (opt.ok ? "Assessment feedback — correct (1 mark)" : "Assessment feedback — incorrect") + "</h3>" +
+    "<p>" + esc(opt.consequence) + "</p>";
+  if (last){
+    html += "<p><strong>Section 2 complete: " + state.scenarioMarks + " of " + SCENARIO.length + " marks.</strong> " +
+      (state.scenarioMarks === SCENARIO.length
+        ? "Each decision was consistent with the Bank's required controls for payment instructions."
+        : state.scenarioMarks >= 2
+          ? "Please review the decisions above, particularly where urgency or claimed authority influenced the response."
+          : "Please review the guidance below carefully. The decisions above illustrate how payment fraud can succeed where verification controls are not applied.") + "</p>" +
+      "<p><strong>Verify payment instructions through a trusted contact record. Do not verify a suspicious message through the suspicious message.</strong></p>";
+  }
+  html += '<p class="pts">Current total: ' + state.marks + " / " + MAX_MARKS + "</p></div>";
+  $("scenario-feedback-slot").innerHTML = html;
+
+  var next = $("btn-scenario-next");
+  next.textContent = last ? "View final result" : "Continue";
+  next.classList.remove("hidden");
+  $("scenario-feedback-slot").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+$("btn-scenario-next").addEventListener("click", function(){
+  if (state.scenarioStep < SCENARIO.length - 1){
+    state.scenarioStep += 1;
+    renderScenario();
+    window.scrollTo(0, 0);
+  } else {
+    renderFinal();
+  }
+});
+
+/* ============================ FINAL RESULT AND RECORDING ============================ */
+function outcomeFor(marks){
+  if (marks >= Math.ceil(MAX_MARKS * 0.875)) return { label: "Excellent awareness", msg: "You demonstrated a strong understanding of phishing indicators and of the controls required for payment instructions. Please continue to apply the same level of scrutiny to unexpected requests." };
+  if (marks >= Math.ceil(MAX_MARKS * 0.6875)) return { label: "Good awareness", msg: "You demonstrated a good understanding of phishing indicators. Please continue to verify sender domains and links, and to confirm any change to payment instructions through an independent channel." };
+  if (marks >= Math.ceil(MAX_MARKS * 0.5))   return { label: "Further awareness recommended", msg: "Some indicators were not identified. Please review the guidance below, with particular attention to urgent requests, sender verification, and independent confirmation of payment changes." };
+  return { label: "Additional training recommended", msg: "Please review the guidance below and discuss any areas of uncertainty with the trainer. Where there is any doubt about a message, it should be reported to IT-Security (infosec@cbk.com) before any action is taken." };
+}
+
+function renderFinal(){
+  var pct = Math.round(state.marks / MAX_MARKS * 100);
+  var rating = outcomeFor(state.marks);
+
+  /* Record completion on this device before submission, so that
+     refreshing or revisiting the page cannot start a second attempt. */
+  var record = loadRecord();
+  if (!record){
+    record = {
+      name: state.name,
+      marks: state.marks,
+      percent: pct,
+      rating: rating.label,
+      emailMarks: state.emailMarks,
+      scenarioMarks: state.scenarioMarks,
+      timestamp: new Date().toISOString(),
+      submitted: false
+    };
+    saveRecord(record);
+  }
+
+  $("final-title").textContent = "Exercise complete";
+  $("final-subtitle").textContent = record.name + ", thank you for completing this exercise. Your result is summarised below.";
+  $("final-result-num").textContent = record.marks;
+  $("final-pct").textContent = "Result: " + record.marks + " out of " + MAX_MARKS + " (" + record.percent + "%)";
+  $("final-outcome").textContent = record.rating;
+  $("final-message").textContent = outcomeFor(record.marks).msg;
+  $("final-breakdown").innerHTML =
+    "<div><b>" + (typeof record.emailMarks === "number" ? record.emailMarks : "–") + " / " + EMAIL_MAX + "</b>Email assessment</div>" +
+    "<div><b>" + (typeof record.scenarioMarks === "number" ? record.scenarioMarks : "–") + " / " + SCENARIO_MAX + "</b>Payment fraud scenario</div>";
+  $("btn-copy").textContent = "Copy result";
+
+  show("screen-final");
+  submitRecord(record, $("submit-note"), $("btn-retry"));
+}
+
+/* Submits the result to the trainer's Google Form (SUBMIT_CONFIG),
+   form-encoded with mode:"no-cors" as Google Forms does not return
+   CORS headers. Because the response cannot be read, the page can only
+   confirm that the result was sent, not that the form accepted it:
+   test a run and check the results sheet before release. */
+function submitRecord(record, note, retryBtn){
+  if (record.submitted){
+    note.textContent = "Your result has been sent to the trainer. Thank you for completing this exercise.";
+    note.className = "submit-note show success";
+    retryBtn.classList.add("hidden");
+    return;
+  }
+  if (submitting) return;
+  submitting = true;
+  note.textContent = "Sending your result…";
+  note.className = "submit-note show";
+  retryBtn.classList.add("hidden");
+
+  var data = new URLSearchParams();
+  data.append(SUBMIT_CONFIG.fields.name, record.name);
+  data.append(SUBMIT_CONFIG.fields.score, String(record.marks));
+  data.append(SUBMIT_CONFIG.fields.percent, String(record.percent));
+  data.append(SUBMIT_CONFIG.fields.rating, record.rating);
+  data.append("fvv", "1");
+  data.append("pageHistory", "0");
+
+  fetch(SUBMIT_CONFIG.formActionUrl, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: data.toString()
+  })
+    .then(function(){
+      submitting = false;
+      record.submitted = true;
+      saveRecord(record);
+      note.textContent = "Your result has been sent to the trainer. Thank you for completing this exercise.";
+      note.className = "submit-note show success";
+      retryBtn.classList.add("hidden");
+    })
+    .catch(function(){
+      submitting = false;
+      note.textContent = "Your result could not be sent. Please check your connection and select “Retry sending”, or select “Copy result” and provide the result to the trainer.";
+      note.className = "submit-note show";
+      retryBtn.classList.remove("hidden");
+      retryBtn.onclick = function(){ submitRecord(record, note, retryBtn); };
+    });
+}
+
+/* ============================ ALREADY COMPLETED ============================ */
+function renderDone(record){
+  state.name = record.name;
+  state.marks = record.marks;
+  $("done-subtitle").textContent = record.name + ", this exercise has already been completed on this device.";
+  $("done-result-num").textContent = record.marks;
+  $("done-pct").textContent = "Result: " + record.marks + " out of " + MAX_MARKS + " (" + record.percent + "%)";
+  $("done-outcome").textContent = record.rating;
+  var when = record.timestamp ? new Date(record.timestamp) : null;
+  $("done-when").textContent = (when && !isNaN(when.getTime()))
+    ? "Completed on " + when.toLocaleDateString() + " at " + when.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + "."
+    : "";
+  $("btn-copy-done").textContent = "Copy result";
+  show("screen-done");
+  /* If the original recording did not complete (for example, the
+     page was closed during submission), complete it now. */
+  submitRecord(record, $("done-note"), $("btn-retry-done"));
+}
+
+/* ============================ COPY RESULT ============================ */
+function copyResult(btn){
+  var record = loadRecord();
+  var name = record ? record.name : state.name;
+  var marks = record ? record.marks : state.marks;
+  var pct = record ? record.percent : Math.round(marks / MAX_MARKS * 100);
+  var label = record ? record.rating : outcomeFor(marks).label;
+  var text = "Phishing Awareness Exercise — Phishing Awareness for Bank Staff: " + name +
+             ": Result " + marks + " out of " + MAX_MARKS + " (" + pct + "%) — " + label;
+  function done(){ btn.textContent = "Result copied"; }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch (e) { btn.textContent = text; }
+    document.body.removeChild(ta);
+  }
+}
+$("btn-copy").addEventListener("click", function(){ copyResult($("btn-copy")); });
+$("btn-copy-done").addEventListener("click", function(){ copyResult($("btn-copy-done")); });
+
+/* ============================ ON LOAD ============================ */
+/* One attempt per device: if a completion record exists, show the
+   already-completed screen (an unsent result is sent again there). */
+(function(){
+  var existing = loadRecord();
+  if (existing) renderDone(existing);
+})();
+</script>
+</body>
+</html>
